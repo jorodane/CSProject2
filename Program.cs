@@ -10,7 +10,85 @@
 		//									f()
 		static void Main()
 		{
-			PrintScreen.ShowTitle();
+			//PrintScreen.ShowTitle();
+
+			float savedTime = 180f, initialTime = -5f;
+			float timePassed;
+			timePassed = initialTime;
+
+			//Unit과 CCDuration의 개념을 만들어 놓고 왔기 때문에!
+			//복수 대상!
+			Unit sona = new(), teemo = new();
+			Unit revengeTarget;
+			revengeTarget = teemo;
+
+			Console.WriteLine($"지난시간 : {timePassed}");
+			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
+
+			timePassed += 15f;
+			revengeTarget.curHP = 1;
+
+			Console.WriteLine($"지난시간 : {timePassed}");
+			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
+
+			//원본을 따져봤을 때에 => float는 원본이 훼손 X, Unit은 원본이 훼손
+			//float는 =을 사용했을 때에 원본을 갖다 넣는 것이 아니라 원본에 있던 "값"을 가져다가 복사해온 것!
+			//timePassed = initialTime; <<  이 타이밍!
+			//								복사 한 번 하고 끝냈음!
+			//timePassed = 10; 여기에 새로운 숫자를 넣는 것!
+			//					timePassed에다가 새로운 값을 또 복사해서 넣을 뿐
+			//					initialTime이 바뀌지가 않는다!
+
+			//revengeTarget = teemo; << 이 타이밍!
+			//							복사 한번 하고 끝냈음!
+			//revengeTarget = sona; 여기에 새로운 유닛을 넣는 것!
+			//						revengetTarget에다가 새로운 값을 복사해서 넣을 뿐
+			//						teemo가 바뀌진 않는다!
+			//둘 다 복사라는 알겠어요. 그럼 뭘 복사해서 넣은건가?
+			//float, double, char, string, long, short, byte, bool, int => 기본 자료형
+			//																값타입
+			//															실제 값을 바로 저장함
+			//class <<  아까전에 복사해봤더니 원본도 같이 바뀌었다는 거!
+			//			복제가 일어나는 것 같진 않아요! => 그건 안 일어나는 것처럼 보일 뿐!
+			//			대상을 복사를 하긴 해야하는데 복제를 하진 않는다
+			//			대상을 "찾는" 방법을 복사하는 방식!
+			//			택배 => 저는 한 달에 한 번씩 펩시 제로제로 220ml 박스 => 그건.. 탄산수아냐?
+			//			보내달라고 할 거잖아요? => 택배회사한테 "제 집"을 알려줘야 하잖아요
+			//			저도 제 집을 알아야 하고, 택배회사도 제 집을 알아야 해요!
+			//			택배 회사에게 보내야 하니까 제가 제 집을 그대로 복제해가지고 택배 회사에 세워주기
+			//			그냥 값이 아니라 사물같은 경우에는 원본에다가 하는 게 중요한거지
+			//			택배 회사 앞에다가 지어놓은 새 집에 배달하는 건 의미가 X 내집엔 안오는걸
+			//			어떻게 배달을 받고 계신가요? 어떻게 여러분들의 집을 택배회사에 알려줬을까?
+			//			집을 주는 게 아니라 => 집 주소를 준다!
+			//			내 집 위치를 알 수 있으니까 와 가지고 화염병을 던질 수 있다 ㅇㅇ
+			//			주소를 쓰는 경우 : 참조타입
+			//			사물을 하나 만들어놓고 그 주소만 기억해서 사용하기!
+
+			//class : 참조타입 => 주소로 대상을 찾는 것! => 0번 = 없는 것
+			//컴퓨터에서 "없을 수 있는 존재" => 참조타입
+			//int 번호 = 0; << 번호가 없다는 뜻? 번호가 0일 수도 있잖아요.
+			//					0이라는 것과 없다라는 것은 같지 않으니까!
+			//										 몇 번째 칸?       0번째  << 주소는 0일 때 "없음"
+			//									RAM => 셀 번호         null
+			//			Unit RevengeTarget; << 복수대상의 집 주소 << 일단 지금은 모름!
+			//									Unit
+			//			RevengeTarget = teemo; << 복수 대상은 티모
+			//										주소     티모의 집주소
+			//			RevengeTarget.curHP => 복수 대상의 현재 HP
+			//									ㄴ주소로 가면 => 티모
+			//값을 저장하느냐 주소를 저장하느냐
+			//  값타입          참조타입
+
+			//글면 주소가 있으려면 무슨 짓거리를 해야 하는가?
+			//     ㄴRAM에 이 대상의 위치
+			//			   ------
+			//				처음부터 있는 걸까? => 그때그때 컴퓨터한테 만들어 달라고 해야 함
+			//new를 사용하면 대상을 "생성"해서 "RAM에 올려줌" => 올렸음 ㅇㅇ => 주소를 알려줘요
+			revengeTarget = new Unit();
+
+			Console.WriteLine($"==========inspecting===========");
+			Console.WriteLine($"지난시간 : {initialTime}");
+			Console.WriteLine($"복수대상 : {teemo.curHP}");
 		}
 	}
 }
