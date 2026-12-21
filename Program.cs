@@ -10,25 +10,46 @@
 		//									f()
 		static void Main()
 		{
-			//PrintScreen.ShowTitle();
-
+			PrintScreen.ShowTitle();
+		}
+		
+		static void ReferenceType_ValueType()
+		{
 			float savedTime = 180f, initialTime = -5f;
 			float timePassed;
 			timePassed = initialTime;
 
+			//구조체는 "값 타입"입니다!
+			//구조체에다가 다른 구조체를 대입(=)하는 경우에도
+			//복사가 일어난다!
+			//실제 값을 저장하는 용도!
+			CCDuration shieldCharge = new() { type = CrowdControl.Stun, time = .02f };
+			CCDuration usingCC;
+			usingCC = shieldCharge;
+
 			//Unit과 CCDuration의 개념을 만들어 놓고 왔기 때문에!
 			//복수 대상!
+			//Class는 참조타입 => 몬스터를 바라봐야 한다거나 => 원본을 대상으로 하는 경우!
+			//					객체 단위의 무언가를 만들 때 사용한다!
+			//복사하는 대상의 크기도 신경쓰면 좋다!
+			//1024정도 크기가 되는 Struct를 복사할 때에는 1024를 온전히 복사해야겠지만
+			//class같은 경우에는 1024크기의 Class도 어차피 변수로 저장할 때에는
+			//주소로 저장한다면 => 8byte크기로 저장할 것!
+			//아무리 큰 친구를 복제를 아무리 해봤자 8byte막 복제하는 것임!
 			Unit sona = new(), teemo = new();
 			Unit revengeTarget;
 			revengeTarget = teemo;
 
 			Console.WriteLine($"지난시간 : {timePassed}");
+			Console.WriteLine($"군중제어 : {usingCC.time}");
 			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
 
 			timePassed += 15f;
+			usingCC.time = 0.5f;
 			revengeTarget.curHP = 1;
 
 			Console.WriteLine($"지난시간 : {timePassed}");
+			Console.WriteLine($"군중제어 : {usingCC.time}");
 			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
 
 			//원본을 따져봤을 때에 => float는 원본이 훼손 X, Unit은 원본이 훼손
@@ -87,8 +108,9 @@
 			revengeTarget = new Unit();
 
 			Console.WriteLine($"==========inspecting===========");
-			Console.WriteLine($"지난시간 : {initialTime}");
-			Console.WriteLine($"복수대상 : {teemo.curHP}");
+			Console.WriteLine($"초기시간 : {initialTime}");
+			Console.WriteLine($"방패밀기 : {shieldCharge.time}");
+			Console.WriteLine($"캡틴티모 : {teemo.curHP}");
 		}
 	}
 }

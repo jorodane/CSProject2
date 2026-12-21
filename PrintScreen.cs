@@ -41,13 +41,43 @@ namespace CSProject2
 			Console.WriteLine("==============================");
 			노랑();
 			//한 줄 : Line => 없애보기!
-			Console.Write("         MY ");
+			Console.Write	 ("         MY ");
 			빨강();
-			Console.Write("FIRST ");
+			Console.Write	 ("FIRST ");
 			파랑();
 			Console.WriteLine("GAME        ");
 			녹색();
 			Console.WriteLine("==============================");
+			색깔초기화();
+
+			// 스타크래프트 닉네임 => 바코드
+			// Il|: IlIlIll1
+			// ㅇoO0
+			// 이런 거 전부 구분해주는 폰트 : Consolas
+			// 
+			int select = 1;
+
+
+			//					escape sequence (그냥 글자가 아님!)
+			//					\n : New Line (엔터)
+			//					\b : Backspace (하나 지우기)
+			//					\t : Tab (탭)
+			//					\a : Alert (경고음)
+			//					\' \" \\ : 프로그래밍에서 사용하는 기호를 글자로 쓰고 싶을 때
+			//select가 0번이라면 시작하기에 불이 들어옴
+			//조건을 넣어주기! select가 0번이라면 => 예 / 아니오
+			//					    명제           참    거짓
+			// 수의 범위
+			// 크다			초과		A > B	>
+			// 크거나 같다	이상		A ≥ B	>=
+			// 같다					A = B	==
+			// 작거나 같다	이하		A ≤ B	<=
+			// 작다			미만		A < B	<
+			// 같지 않다				A ≠ B	!=
+			// not equal			not		!
+			반짝한줄("[          시작하기          ]", select, 0);
+			반짝한줄("[          환경설정          ]", select, 1);
+			반짝한줄("[          게임종료          ]", select, 2);
 
 			//Script : 대본 (콤푸타)
 			//만들고 있는 친구의 기준으로 생각하기!
@@ -224,6 +254,20 @@ namespace CSProject2
 			return 입력한내용; //리턴을 하는 타이밍 = 계산이 끝나서 이거 받아!
 		}
 
+		//					앞쪽에 자주 바꿀 거 => 뒤쪽에는 일반적으로 계속 똑같이 쓸 거
+		//								중요한 거
+		//			반짝한줄(글자, 숫자, 숫자)
+		static void 반짝한줄(string sentence, int selectedNumber, int highlightNumber)
+		{
+			// if(조건) 내용
+			// else         : if말고 다른 거
+			//   선택된 숫자와      빛나는 숫자가 동일하면 빛나게
+			if (selectedNumber == highlightNumber) 선택색깔();
+			else								   색깔초기화();
+			Console.WriteLine(sentence);
+			색깔초기화();
+		}
+
 		static void 색깔초기화()
 		{
 			Console.ResetColor();
@@ -233,6 +277,12 @@ namespace CSProject2
 		{
 			Console.BackgroundColor = ConsoleColor.White;
 			Console.ForegroundColor = ConsoleColor.Black;
+		}
+
+		static void 선택색깔()
+		{
+			Console.BackgroundColor = ConsoleColor.White;
+			Console.ForegroundColor = ConsoleColor.Magenta;
 		}
 
 		static void 녹색()
