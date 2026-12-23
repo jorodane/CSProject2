@@ -2,6 +2,48 @@
 using System.Collections.Generic;
 using System.Text;
 
+//아크라이트 공성전차
+//시즈모드를 하고 난 뒤에 기능이 좀 바뀝니다
+//공격
+//퉁퉁포		=> 스플래시데미지
+//이동
+//있었는데	=> 없었습니다
+//기능을 자유롭게 바꿀 수 있는 친구!
+//홀드 => 공격
+//공격이라는 기능(함수) => Function
+//어떤 매개변수가 들어갈 수 있을까?
+//공격명령(대상)
+//위치사수명령() => 얘네 둘은 "모양"이 다르잖아요! => 바꾸기가.. 애매함!
+//함수라는 것은 반환값과 매개변수를 가지고 "모양"을 생각해볼 수 있는데
+//이 "모양"만 똑같으면 바꾸는 건 가능하다!
+//공격의 모양 : 공격명령(대상)
+//시즈탱크.공격 = 퉁퉁포;
+//시즈탱크.공격(드라군)
+//시즈탱크.공격 = 시즈모드;
+//시즈탱크.공격(드라군)
+//컴퓨터한테 함수의 "모양"을 미리 알려줄 수 있구나!
+//제 롤 실력이 아이언
+//제 기능은 아이언 유저인 거죠!
+//제 계정이 있습니다. 제 계정이 아이언인 건가
+//탑재된 기능을 좀.. 교체할 수는 없을까요?
+//제 계정은 "다이아" 였으면 좋겠다고 생각할 수도 있잖아요?
+//계정에다가 다른 기능을 탑재 시키는 것 => "대리"
+//대리를 뛴다 => 대리자 => delegate => 델리게이트
+//함수는 어떻게 만들었는지 기억하시나요?
+
+//       반환값 이름                    (매개변수)
+delegate void MainScreenDrawingFunction();
+//메인화면을 그리는 함수는 이렇게 생겼을 거야
+delegate void OptionDrawingFunction(ref int select);
+//선택지를 그리는 함수는 이렇게 생겼을 거야
+delegate void InputFunction(CSProject2.PrintScreen.조작키 입력된키, ref int select);
+//입력을 받는 함수는 이렇게 생겼을 거야 
+
+// 스타크래프트 닉네임 => 바코드
+// Il|: IlIlIll1
+// ㅇoO0
+// 이런 거 전부 구분해주는 폰트 : Consolas
+// 
 namespace CSProject2
 {
 	internal class PrintScreen
@@ -13,6 +55,30 @@ namespace CSProject2
 		//	  자료형
 		static string? 이름; //멤버 변수
 		static string? 클래스;
+		static int index = 0;
+
+		static MainScreenDrawingFunction 본문그리기		= ShowTitle;
+		static OptionDrawingFunction	 선택지그리기		= 나는타이틀메뉴를그려주는것을해버려;
+		static InputFunction			 입력받기		= 타이틀입력;
+
+
+
+		//그리기!
+		//텍스쳐		: 그림 파일
+		//스프라이트 : 게임에 넣을 수 있도록 정제된 이미지
+		//Sprite Renderer	: 그림을 그리기
+		//메시 : 3D 오브젝트
+		//Mesh Renderer		: 3D를 그리기
+		public static void Render()
+		{
+			ShowTitle();								// 본문을 그리는 방법!
+			나는타이틀메뉴를그려주는것을해버려(ref index); // 선택지를 그리는 방법!
+		}
+
+		public static void Input(조작키 입력된키)
+		{
+			타이틀입력(입력된키, ref index);				// 입력을 받는 방법!
+		}
 
 		//프로그래밍에서 이름을 지을 때에
 		//띄어쓰기가 안되니까 대신 => _를 쓰거나 
@@ -49,54 +115,6 @@ namespace CSProject2
 			녹색();
 			Console.WriteLine("==============================");
 			색깔초기화();
-
-			// 스타크래프트 닉네임 => 바코드
-			// Il|: IlIlIll1
-			// ㅇoO0
-			// 이런 거 전부 구분해주는 폰트 : Consolas
-			// 
-			int select = 0;
-			타이틀입력(ref select);  
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-			타이틀입력(ref select);
-
-
-			//둘 중에 더 큰 거   => 최댓값() Max()
-			//13 27 = 27
-			//7  2  = 7
-			//0  0		 = 0
-			//0 10		 = 10
-			//0 -7		 = 0
-			//0-99999999 = 0
-
-			//둘 중에 더 작은 거 => 최솟값() Min()
-			//-27 -15 = -27
-			//9999 9999 = 9999
-
-			//숫자가 계속 내려간다고 했을 때!
-			//Select가 영원히 내려간다고 생각해보세요!
-			//Max(A,B)나 Min(A,B)을 가지고 0보다 밑으로 내려가지 않게 하는 방법이 존재합니다!
-
-			//정보 입력이라고 하는 곳에서는 이름에 들어갈 수 있도록 string을 받았어요!
-			이름 = 정보입력("당신의 이름을 입력해주세요");
-			클래스 = 정보입력("당신은 어떤 클래스인가요");
-
-			//프로그래머들은요 같은 작업이 2번 이상 반복되면 경기를 일으키고 실신을 함
-			//아아, 좋은 이름이네요. [이름]라고 부르면 될까요?
-			Console.WriteLine(클래스);
 		}
 
 		//자료형 : 어차피 컴퓨터 안에 있는 모든 것은 0과 1일 거고
@@ -110,7 +128,7 @@ namespace CSProject2
 		//나열하다! enumerate
 		//컴퓨터는 숫자로 읽고, 나는 글자로 읽을 수 있도록
 		//글자를 숫자에 매핑해놓은 것!
-		enum 조작키
+		public enum 조작키
 		{
 			//enum에서 0부터시작하니까 많은 분들이 마이너스를 신경 안쓰시는데
 			//enum은 int자료형이랑 똑같다! -2147483648 ~ 2146483647
@@ -131,7 +149,7 @@ namespace CSProject2
 		//키를 눌렀을 때에 모든 키를 다 쓸 수 있는 건 아니고!
 		//정해져 있는 키 중에 하나를 누를 거죠!
 		//키를 받아서 구분해보기!
-		static 조작키 인풋키보드()
+		public static 조작키 인풋키보드()
 		{
 			ConsoleKeyInfo 입력한키;
 			입력한키 = Console.ReadKey();
@@ -310,29 +328,66 @@ namespace CSProject2
 		// 이 친구가 "참조"였으면 좋겠다
 		//			Reference
 		//					  원본을 그대로 가져가! => 이 안쪽에서 select를 바꾸면 원본도 바뀌어요!
-		static void 타이틀입력(ref int select)
+		static void 나는타이틀메뉴를그려주는것을해버려(ref int select)
 		{
 			반짝한줄("[          시작하기          ]", select, 0);
 			반짝한줄("[          환경설정          ]", select, 1);
 			반짝한줄("[          게임종료          ]", select, 2);
+		}
 
+		//지금 보여주고 있는 페이지..
+		//그건 어떻게 정해진 거죠?
+		static void 타이틀입력(조작키 입력된키, ref int select)
+		{
+			bool 계속해야하는거니;
+
+			계속해야하는거니 = 방향키(입력된키, ref select);
+
+			if(!계속해야하는거니)
+			{
+
+				//지금 선택된 대상으로 이동하는 것!
+			}
+		}
+		
+		//여기에서는 이제 "위 아래로 움직임" 이라는 기능만 남았다!
+		//그냥 기능을 만든 다음에 다른 곳에서도 쓸 수 있는 기능으로 "일반화"하다
+		//확인 / 취소
+		//방향키 입력이 계속 되어야 하는가? => 여부를 돌려줄 수 있도록
+		//가능! => True / False => bool
+		static bool 방향키(조작키 입력된키, ref int select)
+		{
 			//void		: 공허
 			//string?	: 한줄이 있을지도?
-			조작키 입력된키;
-			//키보드에서는 뭐가 나오는지 어떻게 정해야 하고? 이걸 어떻게 저장할 것인지!
-			입력된키 = 인풋키보드();
 
 			//입력된 키에 의해서 다른 행동을 할 수 있는 방법!
 			switch (입력된키)
 			{
 				case 조작키.상:
+					//숫자가 계속 내려간다고 했을 때!
+					//Select가 영원히 내려간다고 생각해보세요!
+					//Max(A,B)나 Min(A,B)을 가지고 0보다 밑으로 내려가지 않게 하는 방법이 존재합니다!
+
+					//둘 중에 더 큰 거   => 최댓값() Max()
+					//13 27 = 27
+					//7  2  = 7
+					//0  0		 = 0
+					//0 10		 = 10
+					//0 -7		 = 0
+					//0-99999999 = 0
+
+					//둘 중에 더 작은 거 => 최솟값() Min()
+					//-27 -15 = -27
+					//9999 9999 = 9999
 					select = Math.Max(select - 1, 0);
-					break;
+					return true;	// 하루 종일도 할 수 있어
 				case 조작키.하:
 					select = Math.Min(select + 1, 2);
-					break;
+					return true;	// 하루 종일도 할 수 있어
+				case 조작키.확인:
+					return false;	// 하루 종일은 할 수 없어
 				default:
-					break;
+					return true;	// 하루 종일도 할 수 있어
 			}
 		}
 
