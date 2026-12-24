@@ -37,7 +37,7 @@ delegate void MainScreenDrawingFunction();
 delegate void OptionDrawingFunction(ref int select);
 //선택지를 그리는 함수는 이렇게 생겼을 거야
 delegate void InputFunction(CSProject2.PrintScreen.조작키 입력된키, ref int select);
-//입력을 받는 함수는 이렇게 생겼을 거야 
+//입력을 받는 함수는 이렇게 생겼을 거야
 
 // 스타크래프트 닉네임 => 바코드
 // Il|: IlIlIll1
@@ -55,13 +55,37 @@ namespace CSProject2
 		//	  자료형
 		static string? 이름; //멤버 변수
 		static string? 클래스;
+
+		static int 마스터 = 70;
+		static int 배경음 = 70;
+		static int 효과음 = 70;
+
 		static int index = 0;
 
 		static MainScreenDrawingFunction 본문그리기		= ShowTitle;
 		static OptionDrawingFunction	 선택지그리기		= 나는타이틀메뉴를그려주는것을해버려;
 		static InputFunction			 입력받기		= 타이틀입력;
 
+		static void 타이틀화면으로()
+		{
+			본문그리기	= ShowTitle;
+			선택지그리기	= 나는타이틀메뉴를그려주는것을해버려;
+			입력받기		= 타이틀입력;
+		}
 
+		static void 환경설정화면으로()
+		{
+			본문그리기	= ShowOption;
+			선택지그리기	= OptionMenu;
+			입력받기		= OptionInput;
+		}
+
+		static void 소리설정화면으로()
+		{
+			본문그리기	= ShowSound;
+			선택지그리기	= SoundMenu;
+			입력받기		= SoundInput;
+		}
 
 		//그리기!
 		//텍스쳐		: 그림 파일
@@ -71,13 +95,13 @@ namespace CSProject2
 		//Mesh Renderer		: 3D를 그리기
 		public static void Render()
 		{
-			ShowTitle();								// 본문을 그리는 방법!
-			나는타이틀메뉴를그려주는것을해버려(ref index); // 선택지를 그리는 방법!
+			본문그리기();								// 본문을 그리는 방법!
+			선택지그리기(ref index); // 선택지를 그리는 방법!
 		}
 
 		public static void Input(조작키 입력된키)
 		{
-			타이틀입력(입력된키, ref index);				// 입력을 받는 방법!
+			입력받기(입력된키, ref index);				// 입력을 받는 방법!
 		}
 
 		//프로그래밍에서 이름을 지을 때에
@@ -115,6 +139,166 @@ namespace CSProject2
 			녹색();
 			Console.WriteLine("==============================");
 			색깔초기화();
+		}
+
+		//절대로 머리통과 몸통을 별개로 취급하지 않기!
+		//참수를 하지 않기!
+		static void ShowOption()
+		{
+			녹색();
+			Console.WriteLine("Option"); 
+			Console.WriteLine("==============================");
+			색깔초기화();
+		}
+		static void OptionMenu(ref int select)
+		{
+			반짝한줄("[GamePlays]"		,	select,		0);
+			반짝한줄("[Inputs]"			,	select,		1);
+			반짝한줄("[Graphics]"		,	select,		2);
+			반짝한줄("[Sounds]"			,	select,		3);
+			반짝한줄("[Miscellaneous]"	,	select,		4);
+			녹색();
+			Console.WriteLine("------------------------------");
+			색깔초기화();
+			반짝한줄("Exit"				,	select,		5);
+		}
+		static void OptionInput(조작키 입력된키, ref int select)
+		{
+			bool 계속해야하는거니;
+
+			계속해야하는거니 = 방향키(입력된키, ref select, 5);
+
+			if (!계속해야하는거니)
+			{
+				//현재 선택된 select에 따라서 다른 행동을 해야 한다!
+				switch (select)
+				{
+					case 0:
+						break;
+					case 1:
+						break;
+					case 2:
+						break;
+					case 3:
+						소리설정화면으로();
+						break;
+					case 4:
+						break;
+					case 5:
+						select = 1;
+						타이틀화면으로();
+						break;
+					default:
+						break;
+				}
+			}
+		}
+
+		//switch(value) => value에 따라 "기능"을 다르게
+		//(value)switch => value에 따라 "값"을 다르게
+		static string Gauge(int value) => value switch
+		{
+			<= 0  =>	"□□□□□□□□□□",
+			   1  =>	"■□□□□□□□□□",
+			   2  =>	"■■□□□□□□□□",
+			   3  =>	"■■■□□□□□□□",
+			   4  =>	"■■■■□□□□□□",
+			   5  =>	"■■■■■□□□□□",
+			   6  =>	"■■■■■■□□□□",
+			   7  =>	"■■■■■■■□□□",
+			   8  =>	"■■■■■■■■□□",
+			   9  =>	"■■■■■■■■■□",
+			>= 10 =>	"■■■■■■■■■■",
+		};
+
+		//static string Gauge(int value)
+		//{
+		//	switch(value)
+		//	{
+		//		case <= 0:   return "□□□□□□□□□□";
+		//		case 1 :     return "■□□□□□□□□□";
+		//		case 2 :     return "■■□□□□□□□□";
+		//		case 3 :     return "■■■□□□□□□□";
+		//		case 4 :     return "■■■■□□□□□□";
+		//		case 5 :     return "■■■■■□□□□□";
+		//		case 6 :     return "■■■■■■□□□□";
+		//		case 7 :     return "■■■■■■■□□□";
+		//		case 8 :     return "■■■■■■■■□□";
+		//		case 9 :     return "■■■■■■■■■□";
+		//		case >= 10 : return "■■■■■■■■■■";
+		//	};
+		//}
+
+		static void ShowSound()
+		{
+			녹색();
+			Console.WriteLine("Option");
+			Console.WriteLine("------------------------------");
+			노랑();
+			Console.WriteLine("Sounds");
+			녹색();
+			Console.WriteLine("==============================");
+			색깔초기화();
+		}
+		static void SoundMenu(ref int select)
+		{
+			노랑();
+			Console.WriteLine("[Volume]");
+			녹색();
+			Console.WriteLine("------------------------------");
+			반짝한줄($"Master:	◁	{마스터}%	▷",	select, 0);
+			반짝한줄($"BGM   :	◁	{배경음}%	▷",	select, 1);
+			반짝한줄($"SFX   :	◁	{효과음}%	▷",	select, 2);
+			녹색();
+			Console.WriteLine("------------------------------");
+			노랑();
+			Console.WriteLine("[Announce]");
+			녹색();
+			Console.WriteLine("------------------------------");
+			반짝한줄("Type",			select, 3);
+			녹색();
+			Console.WriteLine("------------------------------");
+			색깔초기화();
+			반짝한줄("Exit",			select, 4);
+		}
+
+		static void SoundInput(조작키 입력된키, ref int select)
+		{
+			switch(입력된키)
+			{
+				case 조작키.좌:
+					switch(select)
+					{
+						case 0: 마스터--; break;
+						case 1: 배경음--; break;
+						case 2: 효과음--; break;
+					}
+					break;
+				case 조작키.우:
+					switch (select)
+					{
+						case 0: 마스터++; break;
+						case 1: 배경음++; break;
+						case 2: 효과음++; break;
+					}
+					break;
+			}
+			//아래쪽은 원래 하고 있었던 그냥.. 위 아래 확인 누르는 거!
+			if (!방향키(입력된키, ref select, 4))
+			{
+				//현재 선택된 select에 따라서 다른 행동을 해야 한다!
+				switch (select)
+				{
+					case 3:
+						break;
+					case 4:
+						select = 3;
+						환경설정화면으로();
+						break;
+					default:
+						break;
+				}
+			}
 		}
 
 		//자료형 : 어차피 컴퓨터 안에 있는 모든 것은 0과 1일 거고
@@ -341,12 +525,24 @@ namespace CSProject2
 		{
 			bool 계속해야하는거니;
 
-			계속해야하는거니 = 방향키(입력된키, ref select);
+			계속해야하는거니 = 방향키(입력된키, ref select, 2);
 
-			if(!계속해야하는거니)
+			if(!계속해야하는거니) //확인을 눌렀다면!
 			{
-
-				//지금 선택된 대상으로 이동하는 것!
+				//현재 선택된 select에 따라서 다른 행동을 해야 한다!
+				switch(select)
+				{
+					case 0:
+						break;
+					case 1:
+						select = 5;
+						환경설정화면으로();
+						break;
+					case 2:
+						break;
+					default:
+						break;
+				}
 			}
 		}
 		
@@ -355,7 +551,7 @@ namespace CSProject2
 		//확인 / 취소
 		//방향키 입력이 계속 되어야 하는가? => 여부를 돌려줄 수 있도록
 		//가능! => True / False => bool
-		static bool 방향키(조작키 입력된키, ref int select)
+		static bool 방향키(조작키 입력된키, ref int select, int 최댓값)
 		{
 			//void		: 공허
 			//string?	: 한줄이 있을지도?
@@ -382,7 +578,13 @@ namespace CSProject2
 					select = Math.Max(select - 1, 0);
 					return true;	// 하루 종일도 할 수 있어
 				case 조작키.하:
-					select = Math.Min(select + 1, 2);
+					//							이런식으로 제가 원하는 숫자를 딱 적어 넣는 것!
+					//							하드 코딩!
+					//							숫자 => 매직 넘버
+					//							나중에 이걸 바꿀 수가 없게 됨!
+					//							2가... 왜 2지? 다른 사람이 와서... 왜 이따구로 짜놓은 거지?
+					//							나중에 의미를 찾거나 바꾸기가 쉽지 않다!
+					select = Math.Min(select + 1, 최댓값);
 					return true;	// 하루 종일도 할 수 있어
 				case 조작키.확인:
 					return false;	// 하루 종일은 할 수 없어
